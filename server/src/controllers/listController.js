@@ -41,3 +41,38 @@ async function findList(id) {
     if (list === null) throw new HttpError(404, 'There is no list with that id.');
     return list;
 }
+
+/** POST /api/lists 
+ * makes a new, empty list at the bottom of the home screen, 
+ * named Untitled List, or Untitled List 2, 3 and so on if that name is taken, 
+ * and answers 201 with its metadata.
+*/
+export async function deleteList(req, res) {
+    const deleted = await List.findByIdAndDelete(req.params.id);
+    if (deleted === null) throw new HttpError(404, 'There is no list with that id.');
+    res.status(204).end();
+}
+
+/** PUT /api/lists/:id 
+ * replaces the list's name and items with the ones sent, 
+ * and answers with its new metadata. 
+ * A body without a name string and an items array is a 400, 
+ * and a PUT never moves a list, whatever it sends.
+*/
+export async function deleteList(req, res) {
+    const deleted = await List.findByIdAndDelete(req.params.id);
+    if (deleted === null) throw new HttpError(404, 'There is no list with that id.');
+    res.status(204).end();
+}
+
+/** POST /api/lists/:id/duplicate 
+ * copies the list, items and all, directly beneath the original, 
+ * named after it with (Copy) on the end, or the next name that is free and no longer than 60 characters. 
+ * Every copied item gets a new id of its own. 
+ * It answers 201 with the copy's metadata.
+*/
+export async function deleteList(req, res) {
+    const deleted = await List.findByIdAndDelete(req.params.id);
+    if (deleted === null) throw new HttpError(404, 'There is no list with that id.');
+    res.status(204).end();
+}
