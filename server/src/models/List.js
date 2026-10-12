@@ -31,7 +31,11 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const itemSchema = new mongoose.Schema({
     id: { type: String, required: true },
     description: { type: String, required: true, trim: true, maxlength: 200 },
-    dateEntered: { type: String, required: true, match: ISO_DATE }
+    dateEntered: { type: String, required: true, match: ISO_DATE }, 
+    targetDate: { type: String, default: null}, 
+    priority: {type: String, default: 'Low', enum: ["High", "Medium", "Low"]}, 
+    completed: {type: Boolean, default: false}
+
 }, { _id: false });
 
 const listSchema = new mongoose.Schema({
