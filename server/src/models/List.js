@@ -32,9 +32,9 @@ const itemSchema = new mongoose.Schema({
     id: { type: String, required: true },
     description: { type: String, required: true, trim: true, maxlength: 200 },
     dateEntered: { type: String, required: true, match: ISO_DATE }, 
-    targetDate: { type: String, default: null, match: ISO_DATE}, 
-    priority: {type: String, default: 'Low', enum: ["High", "Medium", "Low"]}, 
-    completed: {type: Boolean, default: false}
+    targetDate: { type: String, default: null, match: ISO_DATE}, // A targetDate is a YYYY-MM-DD string like dateEntered, or null, which is also its default.
+    priority: {type: String, default: 'Low', enum: ["High", "Medium", "Low"]}, // . A priority is one of High, Medium or Low, and Low when none is given.
+    completed: {type: Boolean, default: false} // s true or false, and false when none is given.
 
 }, { _id: false });
 
