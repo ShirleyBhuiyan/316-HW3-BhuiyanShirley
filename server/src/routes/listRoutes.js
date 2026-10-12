@@ -12,7 +12,9 @@ const router = Router();
 router.get('/', getAllMetadata);
 router.get('/:id', getList);
 router.delete('/:id', deleteList);
-router.post()
+router.post('/', createList); 
+router.post('/:id/duplicate', duplicateList);
+router.put('/:id', saveList); 
 
 export default router;
 
