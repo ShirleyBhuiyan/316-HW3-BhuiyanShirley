@@ -7,8 +7,8 @@
  * None of these catch errors. A failed validation or a bad id is thrown, and
  * Express 5 passes it along to errorHandler.
  */
-import { List } from '../models/List.js';
-import { toListJSON, toMetadata } from '../dto/listDTO.js';
+import { List, buildUnusedName, DEFAULT_LIST_NAME, MAX_NAME_LENGTH} from '../models/List.js'; // List.js exports all of this (already written)
+import { toListJSON, toMetadata, toItemJSON, fromRequest } from '../dto/listDTO.js'; // listDTO.js exports all of this (already written)
 import { HttpError } from '../middleware/errorHandlers.js';
 
 /** GET /api/lists, the home screen: metadata only, never items */
