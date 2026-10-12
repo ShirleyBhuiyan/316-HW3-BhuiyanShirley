@@ -33,8 +33,8 @@ export function toListJSON(list) {
 }
 
 /** one item, in both directions: toListJSON sends it, fromRequest accepts it */
-export function toItemJSON({ id, description, dateEntered }) {
-    return { id, description, dateEntered };
+export function toItemJSON({ id, description, dateEntered, targetDate, completed, priority}) {
+    return { id, description, dateEntered, targetDate, completed, priority};
 }
 
 /**
