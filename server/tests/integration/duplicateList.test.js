@@ -126,6 +126,8 @@ describe('POST /api/lists/:id/duplicate', () => {
     });
 
     it('answers 404 for an id no list has', async() => {
+        let response = await api().post(`/api/lists/${MISSING_ID}/duplicate`); // tries to duplicate list that doesn't exist 
+        expect(response.status).toBe(404)
 
     });
 
