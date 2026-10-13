@@ -34,6 +34,7 @@ describe('toMetadata', () => {
     });
 
     it('sends the id as a string, not an ObjectId', () => { 
+        let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
         // 3.) check what came back - id needs to be string type and not ObjectID type 
