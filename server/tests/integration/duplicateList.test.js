@@ -98,6 +98,17 @@ describe('POST /api/lists/:id/duplicate', () => {
     });
 
     it('does not reuse a copy name that is taken', async() => {
+        let copyName = `${WEEKEND_LIST.name} (Copy)`; 
+        
+        // add original list and another list with same name to database 
+        let [id] = await insertLists(
+            [WEEKEND_LIST,
+             {name: copyName,  items: [] }   
+            ]); 
+
+        let response = await api().post(`/api/lists/${id}/duplicate`); 
+
+        exact(response.body.name).not.toBe(copyName); 
 
     });
     
