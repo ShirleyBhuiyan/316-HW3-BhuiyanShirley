@@ -65,7 +65,7 @@ export const getList = (id) => request('GET', `/api/lists/${id}`);
 export const deleteList = (id) => request('DELETE', `/api/lists/${id}`);
 
 //SaveList sends only the list's name and items.
-export const saveList = ({id, name, items}) => request('PUT', `/api/lists/${list.id}`, {id, name, items});
+export const saveList = ({id, name, items}) => request('PUT', `/api/lists/${id}`, {name, items});
 
 export const createList = () => request('POST', `/api/lists`);
 
