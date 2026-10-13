@@ -54,7 +54,7 @@ describe('toMetadata', () => {
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
-        expect(metaData.itemCount).toBe(3); 
+        expect(metaData.itemCount).toBe(WEEKEND_LIST.items.length); 
 
     });
 
@@ -62,7 +62,7 @@ describe('toMetadata', () => {
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
-        expect(metaData.completedCount).toBe(1); 
+        expect(metaData.completedCount).toBe(); 
     });
 
     it.to('answers 0 and 0 for a list with no items', () => { 
@@ -87,8 +87,7 @@ describe('toMetadata', () => {
            name: WEEKEND_LIST.name, 
            itemCount: WEEKEND_LIST.items.length,
            completedCount: WEEKEND_LIST.items.filter( (item) => item.completed).length 
-        })
-
+        });
     });
  
 });
