@@ -77,6 +77,24 @@ export function ListsProvider({ children }) {
         }
     }
 
+    async function createList() {
+        try {
+            await api.deleteList(listId);
+            setMetadata((previous) => previous.filter((list) => list.id !== listId));
+        } catch (error) {
+            reportError('The List Could Not Be Deleted', error);
+        }
+    }
+
+    async function duplicateList(listId) {
+        try {
+            await api.deleteList(listId);
+            setMetadata((previous) => previous.filter((list) => list.id !== listId));
+        } catch (error) {
+            reportError('The List Could Not Be Deleted', error);
+        }
+    }
+
     /** called with the metadata the server sends back after every save */
     function updateMetadata(changed) {
         setMetadata((previous) => previous.map((list) => list.id === changed.id ? changed : list));
