@@ -45,6 +45,8 @@ describe('toMetadata', () => {
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
+        // 3.) checks if name is the same 
+        expect(metaData.name).toBe(list.name); 
 
     });
 
