@@ -79,7 +79,7 @@ export function ListsProvider({ children }) {
 
     async function createList() {
         try {
-            await api.deleteList(listId);
+            let newList = await api.createList(); //wait for the server's answer before the screen changes
             setMetadata((previous) => previous.filter((list) => list.id !== listId));
         } catch (error) {
             reportError('The List Could Not Be Deleted', error);
@@ -88,10 +88,25 @@ export function ListsProvider({ children }) {
 
     async function duplicateList(listId) {
         try {
-            await api.deleteList(listId);
-            setMetadata((previous) => previous.filter((list) => list.id !== listId));
+            let copiedList = await api.duplicateList(listId); //  wait for the server's answer before the screen changes
+            
+            //A copy appears directly beneath its original and is not opene
+            setMetadata((previous) => { 
+                let originalPosition; 
+                for (let i = 0; i < previous.length; i++) { 
+                    if (previous[i].id == listId) { 
+                        originalPosition = i; 
+                        break; 
+                    }
+                }
+
+                let updatedMetaData = [...previous]; 
+                updatedMetaData.splice(originalPosition + 1, 0, copiedList); 
+
+                return updatedMetaData; 
+            }
         } catch (error) {
-            reportError('The List Could Not Be Deleted', error);
+            reportError('The List Could Not Be Duplicated', error);
         }
     }
 
