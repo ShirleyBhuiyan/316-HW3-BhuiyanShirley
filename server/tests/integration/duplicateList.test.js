@@ -43,7 +43,14 @@ async function namesInOrder() {
 
 describe('POST /api/lists/:id/duplicate', () => {
     it('answers 201 with the metadata of the copy', async () => { 
+        // 1. put lists in the database  
+        let [id] = await insertLists([WEEKEND_LIST]); 
 
+        //2. send a request                     
+        let response = await api().post(`/api/lists/${id}/duplicate`); 
+
+        //3.) check the response and what the database now holds
+        expect(response.status).toBe(201);
     });
     
     it('files the copy directly beneath the original', async() => {
