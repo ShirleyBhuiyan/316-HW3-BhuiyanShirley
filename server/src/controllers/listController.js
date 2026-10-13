@@ -7,7 +7,7 @@
  * None of these catch errors. A failed validation or a bad id is thrown, and
  * Express 5 passes it along to errorHandler.
  */
-import { List, buildUnusedName, DEFAULT_LIST_NAME, MAX_NAME_LENGTH} from '../models/List.js'; // List.js exports all of this (already written)
+import { List, buildUnusedName, DEFAULT_LIST_NAME, MAX_NAME_LENGTH, newItemId} from '../models/List.js'; // List.js exports all of this (already written)
 import { toListJSON, toMetadata, toItemJSON, fromRequest } from '../dto/listDTO.js'; // listDTO.js exports all of this (already written)
 import { HttpError } from '../middleware/errorHandlers.js';
 
@@ -112,7 +112,12 @@ export async function duplicateList(req, res) {
     //Every copied item gets a new id of its own: 
     let copiedItems = []; 
     for (let i = 0; i < originalList.items.length; i++) { 
-        let item 
+        let item = toItemJSON(originalList.items[i]); // new item object 
+        item.id = newItemId(); 
+        copiedItems.push(item); 
     }
+
+    // copy is creted and  directly beneath original 
+    copiedList = await List.create({ name: copyName, position: originalList.position + 1, items: copiedItems}); 
     res.status(201).json(toMetadata(copiedList));
 }
