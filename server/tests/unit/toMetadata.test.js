@@ -73,9 +73,22 @@ describe('toMetadata', () => {
     });
 
     it.todo('works on a plain object from a lean query too', () => { 
-        let list = document(WEEKEND_LIST); // 1.) make a list
-        let metaData = toMetadata(list);  // 2.) call toMetadata
+        // create plain object 
+        let plainList = { 
+            _id: new mongoose.Types.ObjectId(), // 
+            name: WEEKEND_LIST.name, 
+            items: WEEKEND_LIST.items
+        }
+
+        let metaData = toMetadata(plainList); 
+
+        expect(metadData).toEqual({
+           id: plainList._id, 
+           name: WEEKEND_LIST.name, 
+           itemCount: WEEKEND_LIST.items.length,
+           completedCount: WEEKEND_LIST.items.filter( (item) => item.completed).length 
+        })
 
     });
-
+ 
 });
