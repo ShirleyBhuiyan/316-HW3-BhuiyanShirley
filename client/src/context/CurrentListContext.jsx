@@ -25,7 +25,7 @@ export function useCurrentList() {
 }
 
 export function CurrentListProvider({ children }) {
-    const { currentListId, closeList } = useLists();
+    const { currentListId, closeList, updateMetadata } = useLists(); 
     const { inform } = useModals();
 
     // null until the list has arrived from the server
