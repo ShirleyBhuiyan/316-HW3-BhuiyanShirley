@@ -69,7 +69,7 @@ export function CurrentListProvider({ children }) {
 
         //otherwise, save
         api.saveList(list) 
-            .then(response) => { 
+            .then((response) => { 
                 updateMetadata(response); 
             }) 
             .catch((error) => { 
