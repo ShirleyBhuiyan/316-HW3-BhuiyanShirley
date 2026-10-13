@@ -25,7 +25,7 @@ export function useUndoRedo(initialValue) {
     const [future, setFuture] = useState([]); // new version 
 
     const set = (changeSnapshot) => { 
-        setPast([...past, present].slice(LIMIT)); // copies old version and adds current version to end and enforces 100 snapshot limit 
+        setPast([...past, present].slice(-LIMIT)); // copies old version and adds current version to end and enforces 100 snapshot limit 
         setPresent(changeSnapshot(present)); // most updated snapshot is saved 
         setFuture([]); // redo is cleared when a change is made 
     }; 
@@ -40,6 +40,7 @@ export function useUndoRedo(initialValue) {
         setPresent(past[past.length -1]); // restores the most revent previous snap
         setPast(past.slice(0, -1));  // removes restored snap from past 
 
+    }; 
         // implements redo feature, goes forward 
         const redo = () => { 
             if (future.length === 0) { // if there is nothing in the future, there is nothing to go forward to 
@@ -58,8 +59,6 @@ export function useUndoRedo(initialValue) {
             setFuture([]); 
         }; 
 
-
-    }
 // gives app access to the functions and current values 
     return {
         present,
