@@ -108,7 +108,7 @@ describe('POST /api/lists/:id/duplicate', () => {
 
         let response = await api().post(`/api/lists/${id}/duplicate`); 
 
-        exact(response.body.name).not.toBe(copyName); 
+        expect(response.body.name).not.toBe(copyName); 
 
     });
     
