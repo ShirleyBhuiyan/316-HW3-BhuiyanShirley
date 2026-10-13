@@ -94,7 +94,25 @@ export async function saveList(req, res) {
  * It answers 201 with the copy's metadata.
 */
 export async function duplicateList(req, res) {
-    const deleted = await List.findByIdAndDelete(req.params.id);
-    if (deleted === null) throw new HttpError(404, 'There is no list with that id.');
-    res.status(204).end();
+    let originalList = await findList(req.params.id) // find list to be duplicated 
+    let copiedList; 
+    let lists = await List.find(); // all lists made 
+    let takenNames = []; 
+
+    for (let i = 0; i < lists.length; i++) { 
+        takenNames.push(lists[i].name); 
+    }
+
+    // make sure its within 60 character limit 
+    let copyName = originalList.name.slice(0, 53); 
+    copyName = copyName + " (Copy)"; 
+    copyName = buildUnusedName(takenNames, copyName); 
+    copyName.trimEnd(); 
+
+    //Every copied item gets a new id of its own: 
+    let copiedItems = []; 
+    for (let i = 0; i < originalList.items.length; i++) { 
+        let item 
+    }
+    res.status(201).json(toMetadata(copiedList));
 }
