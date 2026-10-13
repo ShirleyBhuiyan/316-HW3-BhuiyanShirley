@@ -82,7 +82,7 @@ describe('toMetadata', () => {
 
         let metaData = toMetadata(plainList); 
 
-        expect(metadData).toEqual({
+        expect(metaData).toEqual({
            id: plainList._id, 
            name: WEEKEND_LIST.name, 
            itemCount: WEEKEND_LIST.items.length,
