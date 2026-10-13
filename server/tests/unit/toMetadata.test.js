@@ -23,7 +23,14 @@ const document = (values) => new List({ position: 0, ...values });
 
 describe('toMetadata', () => {
     it('has exactly the fields id, name, itemCount and completedCount', () => { 
+        let list = document(WEEKEND_LIST); // 1.) make a list
 
+        /* toMetadata turns one list from the database into the four fields the home
+        screen draws a card from */ 
+        let result = toMetadata(list);  // 2.) call toMetadata
+
+        // 3.) check what came back
+        expect(Object.keys(result).sort()).toEqual(['id', 'name', "itemCount", "completedCount"]);
     });
 
     it.to('sends the id as a string, not an ObjectId', () => { 
