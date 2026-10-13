@@ -22,11 +22,32 @@ import { EMPTY_LIST, WEEKEND_LIST } from '../helpers/fixtures.js';
 const document = (values) => new List({ position: 0, ...values });
 
 describe('toMetadata', () => {
-    it.todo('has exactly the fields id, name, itemCount and completedCount');
-    it.todo('sends the id as a string, not an ObjectId');
-    it.todo('sends the name unchanged');
-    it.todo('counts every item');
-    it.todo('counts only the completed items');
-    it.todo('answers 0 and 0 for a list with no items');
-    it.todo('works on a plain object from a lean query too');
+    it.('has exactly the fields id, name, itemCount and completedCount', () => { 
+
+    });
+
+    it.to('sends the id as a string, not an ObjectId', () => { 
+
+    });
+
+    it.to('sends the name unchanged', () => { 
+
+    });
+
+    it.todo('counts every item', () => { 
+
+    });
+
+    it.todo('counts only the completed items', () => { 
+
+    });
+
+    it.to('answers 0 and 0 for a list with no items', () => { 
+
+    });
+
+    it.todo('works on a plain object from a lean query too', () => { 
+
+    });
+    
 });
