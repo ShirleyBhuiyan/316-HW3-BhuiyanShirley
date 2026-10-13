@@ -109,8 +109,8 @@ export function ListsProvider({ children }) {
                 updatedMetaData.splice(originalPosition + 1, 0, copiedList); 
 
                 return updatedMetaData; 
-            }
-        } catch (error) {
+            }); 
+            } catch (error) {
             reportError('The List Could Not Be Duplicated', error);
         }
     }
