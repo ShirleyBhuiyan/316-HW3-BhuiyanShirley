@@ -32,7 +32,7 @@ export function CurrentListProvider({ children }) {
     const undoRedo = useUndoRedo(null);
     const list = undoRedo.present;
 
-    let save = useRef(false); // doesn't send a list back to the server just because it was loaded from there
+    let noSave = useRef(false); // doesn't send a list back to the server just because it was loaded from there
 
     // fetch the list when it is opened; the ignore flag is explained in ListsContext
     useEffect(() => {
@@ -41,6 +41,7 @@ export function CurrentListProvider({ children }) {
             .then((loaded) => {
                 if (ignore) return; // prevents old req from updating screen 
                 undoRedo.reset(loaded);
+                noSave.current = true; // list loaded so skip save 
             })
             .catch((error) => {
                 if (ignore) return;
@@ -50,6 +51,31 @@ export function CurrentListProvider({ children }) {
         return () => { ignore = true; };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [currentListId]);
+
+    //an effect that saves the whole list with saveList after every change, 
+    // undo and redo included, 
+    // and then hands the server's answer to updateMetadata, 
+    // so that the list's card on the home screen shows its new name and counts. 
+    useEffect( () => { 
+        if (list === null) { //checks if list is loaded or not 
+            return; 
+        }
+
+        //if first load, don't save 
+        if (noSave.current === true) { 
+            noSave.current = false;  
+            return; // stops useEffect so that the list isn't saved 
+        }
+
+        //otherwise, save
+        api.saveList(list) 
+            .then(response) => { 
+                updateMetadata(response); 
+            }) 
+            .catch((error) => { 
+                inform ({ title: "Changes Were Not Saved", message: error.message}); 
+    });
+}, [list]); 
 
     const value = {
         list,
