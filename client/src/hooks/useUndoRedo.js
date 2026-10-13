@@ -24,9 +24,9 @@ export function useUndoRedo(initialValue) {
     const [present, setPresent] = useState(initialValue); // current list 
     const [future, setFuture] = useState([]); // new version 
 
-    const set = (changeSnapshot) => { 
+    const set = (updater) => { 
         setPast([...past, present].slice(-LIMIT)); // copies old version and adds current version to end and enforces 100 snapshot limit 
-        setPresent(changeSnapshot(present)); // most updated snapshot is saved 
+        setPresent(updater(present)); // most updated snapshot is saved 
         setFuture([]); // redo is cleared when a change is made 
     }; 
 
