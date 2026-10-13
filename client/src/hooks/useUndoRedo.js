@@ -53,10 +53,10 @@ export function useUndoRedo(initialValue) {
         }; 
 
         // implements reset - starts again with no history at all
-        const reset = (newPresent) => { 
+        const reset = (value) => { 
             setPast([]); 
-            setPresent(newPresent); 
-            setFuture([]); 
+            setPresent(value); 
+            setFuture([]);
         }; 
 
 // gives app access to the functions and current values 
