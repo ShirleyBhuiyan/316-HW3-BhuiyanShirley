@@ -80,9 +80,14 @@ export function ListsProvider({ children }) {
     async function createList() {
         try {
             let newList = await api.createList(); //wait for the server's answer before the screen changes
-            setMetadata((previous) => previous.filter((list) => list.id !== listId));
-        } catch (error) {
-            reportError('The List Could Not Be Deleted', error);
+            setMetadata((previous) => [...previous, newList]); // new list at the end 
+            
+            // A new list opens straight away with its name selected, so the user can type over it 
+            // (listNeedingNameFocus is how ListView knows to do that)
+            setCurrentListId(newList.id); 
+            setListNeedingNameFocus(newList.id); 
+            } catch (error) { 
+            reportError('The List Could Not Be Created', error);
         }
     }
 
