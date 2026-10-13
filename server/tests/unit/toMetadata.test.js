@@ -37,11 +37,14 @@ describe('toMetadata', () => {
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
+        // 3.) check what came back - id needs to be string type and not ObjectID type 
+        expect(typeof metaData.id).toBe('string');
     });
 
     it.to('sends the name unchanged', () => { 
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
+
 
     });
 
