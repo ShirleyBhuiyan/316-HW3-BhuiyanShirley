@@ -99,7 +99,7 @@ export function ListsProvider({ children }) {
             setMetadata((previous) => { 
                 let originalPosition; 
                 for (let i = 0; i < previous.length; i++) { 
-                    if (previous[i].id == listId) { 
+                    if (previous[i].id === listId) { 
                         originalPosition = i; 
                         break; 
                     }
