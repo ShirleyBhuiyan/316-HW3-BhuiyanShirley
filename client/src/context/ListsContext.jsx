@@ -90,6 +90,8 @@ export function ListsProvider({ children }) {
         openList: (listId) => setCurrentListId(listId),
         closeList: () => setCurrentListId(null),
         deleteList,
+        createList,
+        duplicateList,
         updateMetadata,
         clearNameFocusRequest: () => setListNeedingNameFocus(null)
     };
