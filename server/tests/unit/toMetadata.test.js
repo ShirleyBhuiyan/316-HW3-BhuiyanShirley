@@ -30,11 +30,10 @@ describe('toMetadata', () => {
         let result = toMetadata(list);  // 2.) call toMetadata
 
         // 3.) check what came back
-        expect(Object.keys(result).sort()).toEqual(['id', 'name', "itemCount", "completedCount"]);
+        expect(Object.keys(result).sort()).toEqual(["completedCount", 'id', "itemCount", 'name']);
     });
 
     it('sends the id as a string, not an ObjectId', () => { 
-        let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
         // 3.) check what came back - id needs to be string type and not ObjectID type 
@@ -83,7 +82,7 @@ describe('toMetadata', () => {
         let metaData = toMetadata(plainList); 
 
         expect(metaData).toEqual({
-           id: plainList._id, 
+           id: String(plainList._id), 
            name: WEEKEND_LIST.name, 
            itemCount: WEEKEND_LIST.items.length,
            completedCount: WEEKEND_LIST.items.filter( (item) => item.completed).length 
