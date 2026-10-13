@@ -87,7 +87,7 @@ describe('POST /api/lists/:id/duplicate', () => {
 
     it('leaves the original list as it was', async() => {
         let [id] = await insertLists([WEEKEND_LIST]); 
-        let originalList = await List.findByd(id); 
+        let originalList = await List.findById(id); 
 
         await api().post(`/api/lists/${id}/duplicate`); 
         let originalCheck = await List.findById(id); 
