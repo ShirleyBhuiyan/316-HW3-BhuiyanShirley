@@ -13,6 +13,7 @@
  * only the present value, so edits show on screen, but nothing can be undone. Keep what it returns exactly as it is: CurrentListContext and the
  * tests depend on those names.
  */
+
 import { useState } from 'react';
 
 /** the most snapshots the past may hold; older ones are forgotten */
