@@ -113,7 +113,16 @@ describe('POST /api/lists/:id/duplicate', () => {
     });
     
     it('keeps a copy of a long name within 60 characters',async () => { 
+        // creates list with long name 
+        let list = { 
+            name: "01234567890123456789012345678901234567890123456789", 
+            items: []
+        }; 
 
+        let [id] = await insertLists([list]); 
+        let response = await api().post(`/api/lists/${id}/duplicate`); 
+
+        expect(response.body.name.length).toBeLessThanOrEqual(60); 
     });
 
     it('answers 404 for an id no list has', async() => {
