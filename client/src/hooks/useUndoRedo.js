@@ -20,7 +20,9 @@ import { useState } from 'react';
 export const LIMIT = 100;
 
 export function useUndoRedo(initialValue) {
+    const [past, setPast] = useState([]); 
     const [present, setPresent] = useState(initialValue);
+    const [future, setFuture] = useState([]); 
 
     return {
         present,
