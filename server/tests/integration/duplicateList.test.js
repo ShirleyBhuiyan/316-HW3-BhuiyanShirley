@@ -42,32 +42,32 @@ async function namesInOrder() {
 }
 
 describe('POST /api/lists/:id/duplicate', () => {
-    it('answers 201 with the metadata of the copy', () => { 
+    it('answers 201 with the metadata of the copy', async () => { 
 
     });
     
-    it('files the copy directly beneath the original', () => {
+    it('files the copy directly beneath the original', async() => {
 
     });
 
-    it('copies every item, each with an id of its own', () => {
+    it('copies every item, each with an id of its own', async() => {
 
     });
 
-    it('leaves the original list as it was', () => {
+    it('leaves the original list as it was', async() => {
 
     });
 
-    it('does not reuse a copy name that is taken', () => {
-
-    });
-    
-    it('keeps a copy of a long name within 60 characters', () => { 
-
-    });
-
-    it('answers 404 for an id no list has', () => {
+    it('does not reuse a copy name that is taken', async() => {
 
     });
     
+    it('keeps a copy of a long name within 60 characters',async () => { 
+
+    });
+
+    it('answers 404 for an id no list has', async() => {
+
+    });
+
 });
