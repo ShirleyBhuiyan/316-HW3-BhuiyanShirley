@@ -10,7 +10,7 @@
  * Undo needs no special handling on the server: to the server, restoring an
  * old snapshot is simply one more save.
  */
-import { createContext, useContext, useEffect } from 'react';
+import { createContext, useContext, useRef, useEffect } from 'react';
 import * as api from '../api/api.js';
 import { useUndoRedo } from '../hooks/useUndoRedo.js';
 import { useLists } from './ListsContext.jsx';
@@ -32,12 +32,14 @@ export function CurrentListProvider({ children }) {
     const undoRedo = useUndoRedo(null);
     const list = undoRedo.present;
 
+    let save = useRef(false); // doesn't send a list back to the server just because it was loaded from there
+
     // fetch the list when it is opened; the ignore flag is explained in ListsContext
     useEffect(() => {
         let ignore = false;
         api.getList(currentListId)
             .then((loaded) => {
-                if (ignore) return;
+                if (ignore) return; // prevents old req from updating screen 
                 undoRedo.reset(loaded);
             })
             .catch((error) => {
