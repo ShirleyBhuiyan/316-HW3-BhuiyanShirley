@@ -63,3 +63,10 @@ export const getAllMetadata = () => request('GET', '/api/lists');
 export const getList = (id) => request('GET', `/api/lists/${id}`);
 
 export const deleteList = (id) => request('DELETE', `/api/lists/${id}`);
+
+//SaveList sends only the list's name and items.
+export const saveList = (list) => request('PUT', `/api/lists/${list.id}`, { name: list.name, items: list.items});
+
+export const createList = () => request('POST', `/api/lists/`);
+
+export const duplicateList = (id) => request('POST', `/api/lists/${id}/duplicate`);
