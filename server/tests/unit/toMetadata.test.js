@@ -22,7 +22,7 @@ import { EMPTY_LIST, WEEKEND_LIST } from '../helpers/fixtures.js';
 const document = (values) => new List({ position: 0, ...values });
 
 describe('toMetadata', () => {
-    it.('has exactly the fields id, name, itemCount and completedCount', () => { 
+    it('has exactly the fields id, name, itemCount and completedCount', () => { 
 
     });
 
@@ -49,5 +49,5 @@ describe('toMetadata', () => {
     it.todo('works on a plain object from a lean query too', () => { 
 
     });
-    
+
 });
