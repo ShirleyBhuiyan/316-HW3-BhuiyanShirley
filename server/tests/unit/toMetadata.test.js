@@ -54,6 +54,8 @@ describe('toMetadata', () => {
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
+        expect(metaData.itemCount).toBe(3); 
+
     });
 
     it.todo('counts only the completed items', () => { 
