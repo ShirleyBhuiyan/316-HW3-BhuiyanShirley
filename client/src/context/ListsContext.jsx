@@ -91,6 +91,7 @@ export function ListsProvider({ children }) {
         }
     }
 
+    
     async function duplicateList(listId) {
         try {
             let copiedList = await api.duplicateList(listId); //  wait for the server's answer before the screen changes
