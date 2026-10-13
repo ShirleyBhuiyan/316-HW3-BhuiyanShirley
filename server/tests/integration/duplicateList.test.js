@@ -54,7 +54,17 @@ describe('POST /api/lists/:id/duplicate', () => {
     });
     
     it('files the copy directly beneath the original', async() => {
+        let [id] =  await insertLists([WEEKEND_LIST, CHORES_LIST]); 
 
+        //duplicate the first list because id only stores the first id returned 
+        await api().post(`/api/lists/${id}/duplicate`); 
+
+        let names = await namesInOrder; 
+
+        // checks if the copy is right after original by names in order 
+        expect(names[0]).toBe(WEEKEND_LIST.name); 
+        expect(names[1]).toBe(`${WEEKEND_LIST.name} (Copy)`); 
+        expect(names[2]).toBe(CHORES_LIST.name); 
     });
 
     it('copies every item, each with an id of its own', async() => {
