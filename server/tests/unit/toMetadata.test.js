@@ -69,7 +69,7 @@ describe('toMetadata', () => {
         let list = document(EMPTY_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
-        expect(metaData.itemCount).toBe(0); 
+        expect(metaData.itemCount).toBe(EMPTY_LIST.items.length); 
     });
 
     it.todo('works on a plain object from a lean query too', () => { 
