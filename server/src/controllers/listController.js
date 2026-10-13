@@ -117,6 +117,17 @@ export async function duplicateList(req, res) {
         copiedItems.push(item); 
     }
 
+    // shifts lists down to make space for duplicated version 
+    for (let i = 0; i < lists.length; i++) { 
+        let listToShift = lists[i]; //gets current list 
+
+        if(listToShift.position > originalList.position) { // checks if this list comes after original list 
+            listToShift.position++; // if it does come after original list, then shift it down one position 
+            await listToShift.save();  // save updated position to database 
+
+        }
+    }
+
     // copy is creted and  directly beneath original 
     copiedList = await List.create({ name: copyName, position: originalList.position + 1, items: copiedItems}); 
     res.status(201).json(toMetadata(copiedList));
