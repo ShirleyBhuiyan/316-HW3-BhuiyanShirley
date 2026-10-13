@@ -73,7 +73,7 @@ describe('POST /api/lists/:id/duplicate', () => {
         let response = await api().post(`/api/lists/${id}/duplicate`); 
 
         // find original and copy in database 
-        let originalList = await List.findByID(id); 
+        let originalList = await List.findById(id); 
         let copiedList = await List.findById(response.body.id); 
 
         // make sure that they have the same amount of items otherwise it didnt copy properly
