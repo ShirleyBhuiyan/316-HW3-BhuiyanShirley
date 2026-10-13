@@ -48,9 +48,18 @@ async function findList(id) {
  * and answers 201 with its metadata.
 */
 export async function createList(req, res) {
-    const deleted = await List.findByIdAndDelete(req.params.id);
-    if (deleted === null) throw new HttpError(404, 'There is no list with that id.');
-    res.status(204).end();
+    const lists = await List.find(); // gets existing lists so we don't rename later and can put new list in proper position 
+
+    // array full of names of lists already being used 
+    let takenNames = []; 
+    for (let i = 0; i < lists.length; i++){ 
+        takenNames.push(lists[i].name); 
+    }
+    let name = buildUnusedName(takenNames, DEFAULT_LIST_NAME); // for untitled, 1, 2, 3. ...
+    let bottomOfHomeScreen = lists.length; 
+    let newList = await List.create({name: name, position: bottomOfHomeScreen, items: []}); 
+
+    res.status(201).json(toMetadata(newList));
 }
 
 /** PUT /api/lists/:id 
