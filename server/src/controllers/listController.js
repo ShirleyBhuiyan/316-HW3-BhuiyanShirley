@@ -69,9 +69,22 @@ export async function createList(req, res) {
  * and a PUT never moves a list, whatever it sends.
 */
 export async function saveList(req, res) {
-    const deleted = await List.findByIdAndDelete(req.params.id);
-    if (deleted === null) throw new HttpError(404, 'There is no list with that id.');
-    res.status(204).end();
+    let list = await findList(req.params.id); // find the list to be updated 
+
+    let updatedList = fromRequest(req.body); 
+    
+    // checks if string name or items array is misisng because
+    // fromRequest @return — { name, items }, or null if either is missing
+    if (updatedList === null) { 
+        throw new HttpError(400, 'A list requires a name and items.');
+    }
+
+    // replaces the list's name and items
+    list.name = updatedList.name; 
+    list.items = updatedList.items; 
+
+    await list.save(); // saves changes made to mongo database 
+    res.json(toMetadata(list));
 }
 
 /** POST /api/lists/:id/duplicate 
