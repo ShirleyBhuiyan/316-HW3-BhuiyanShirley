@@ -60,7 +60,7 @@ describe('POST /api/lists/:id/duplicate', () => {
         //duplicate the first list because id only stores the first id returned 
         await api().post(`/api/lists/${id}/duplicate`); 
 
-        let names = await namesInOrder; 
+        let names = await namesInOrder(); 
 
         // checks if the copy is right after original by names in order 
         expect(names[0]).toBe(WEEKEND_LIST.name); 
