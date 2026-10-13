@@ -66,7 +66,7 @@ describe('toMetadata', () => {
     });
 
     it.to('answers 0 and 0 for a list with no items', () => { 
-        let list = document(WEEKEND_LIST); // 1.) make a list
+        let list = document(EMPTY_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
     });
