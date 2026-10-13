@@ -24,6 +24,7 @@ export function useUndoRedo(initialValue) {
     const [present, setPresent] = useState(initialValue); // current list 
     const [future, setFuture] = useState([]); // new version 
 
+    // moves the present into the past 
     const set = (updater) => { 
         setPast([...past, present].slice(-LIMIT)); // copies old version and adds current version to end and enforces 100 snapshot limit 
         setPresent(updater(present)); // most updated snapshot is saved 
@@ -68,6 +69,7 @@ export function useUndoRedo(initialValue) {
         redo,
         /** starts again from value, with nothing to undo or redo */
         reset,
+        // conditions say whether there is a snapshot to go back or forward to 
         canUndo: past.length > 0 ,
         canRedo: future.length > 0 
     };
