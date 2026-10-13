@@ -34,26 +34,38 @@ describe('toMetadata', () => {
     });
 
     it.to('sends the id as a string, not an ObjectId', () => { 
+        let list = document(WEEKEND_LIST); // 1.) make a list
+        let metaData = toMetadata(list);  // 2.) call toMetadata
 
     });
 
     it.to('sends the name unchanged', () => { 
+        let list = document(WEEKEND_LIST); // 1.) make a list
+        let metaData = toMetadata(list);  // 2.) call toMetadata
 
     });
 
     it.todo('counts every item', () => { 
+        let list = document(WEEKEND_LIST); // 1.) make a list
+        let metaData = toMetadata(list);  // 2.) call toMetadata
 
     });
 
     it.todo('counts only the completed items', () => { 
+        let list = document(WEEKEND_LIST); // 1.) make a list
+        let metaData = toMetadata(list);  // 2.) call toMetadata
 
     });
 
     it.to('answers 0 and 0 for a list with no items', () => { 
+        let list = document(WEEKEND_LIST); // 1.) make a list
+        let metaData = toMetadata(list);  // 2.) call toMetadata
 
     });
 
     it.todo('works on a plain object from a lean query too', () => { 
+        let list = document(WEEKEND_LIST); // 1.) make a list
+        let metaData = toMetadata(list);  // 2.) call toMetadata
 
     });
 
