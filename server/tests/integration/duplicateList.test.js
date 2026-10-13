@@ -86,7 +86,15 @@ describe('POST /api/lists/:id/duplicate', () => {
     });
 
     it('leaves the original list as it was', async() => {
+        let [id] = await insertLists([WEEKEND_LIST]); 
+        let originalList = await List.findByd(id); 
 
+        await api().post(`/api/lists/${id}/duplicate`); 
+        let originalCheck = await List.findById(id); 
+
+        expect(originalCheck.name).toBe(originalList.name); 
+        expect(originalCheck.items).toEqual(originalList.items);  // equal helps check if completed value is same
+        expect(originalCheck.position).toBe(originalList.position);
     });
 
     it('does not reuse a copy name that is taken', async() => {
