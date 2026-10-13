@@ -25,6 +25,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { clearDatabase, insertLists, startDatabase, stopDatabase } from '../helpers/database.js';
 import { CHORES_LIST, WEEKEND_LIST } from '../helpers/fixtures.js';
+import { List } from '../../src/models/List.js';
 
 const app = createApp({ logRequests: false });
 const api = () => request(app);
@@ -68,7 +69,20 @@ describe('POST /api/lists/:id/duplicate', () => {
     });
 
     it('copies every item, each with an id of its own', async() => {
+        let [id] = await insertLists([WEEKEND_LIST]); 
+        let response = await api().post(`/api/lists/${id}/duplicate`); 
 
+        // find original and copy in database 
+        let originalList = await List.findByID(id); 
+        let copiedList = await List.findById(response.body.id); 
+
+        // make sure that they have the same amount of items otherwise it didnt copy properly
+        expect(copiedList.items.length).toBe(originalList.items.length); 
+
+        // checks if copy has the same contents as original, but each has diff id 
+        for (let i = 0; i < originalList.items.length; i++) { 
+            expect(copiedList.items[i].id).not.toBe(originalList.items[i].id); 
+        }
     });
 
     it('leaves the original list as it was', async() => {
