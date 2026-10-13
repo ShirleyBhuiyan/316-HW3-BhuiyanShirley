@@ -62,7 +62,7 @@ describe('toMetadata', () => {
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
-        expect(metaData.completedCount).toBe(); 
+        expect(metaData.completedCount).toBe(WEEKEND_LIST.items.filter( (item) => item.completed).length); 
     });
 
     it.to('answers 0 and 0 for a list with no items', () => { 
