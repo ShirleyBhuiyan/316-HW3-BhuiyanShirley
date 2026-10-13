@@ -33,7 +33,7 @@ describe('toMetadata', () => {
         expect(Object.keys(result).sort()).toEqual(['id', 'name', "itemCount", "completedCount"]);
     });
 
-    it.to('sends the id as a string, not an ObjectId', () => { 
+    it('sends the id as a string, not an ObjectId', () => { 
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
@@ -41,7 +41,7 @@ describe('toMetadata', () => {
         expect(typeof metaData.id).toBe('string');
     });
 
-    it.to('sends the name unchanged', () => { 
+    it('sends the name unchanged', () => { 
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
@@ -50,7 +50,7 @@ describe('toMetadata', () => {
 
     });
 
-    it.todo('counts every item', () => { 
+    it('counts every item', () => { 
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
@@ -58,21 +58,21 @@ describe('toMetadata', () => {
 
     });
 
-    it.todo('counts only the completed items', () => { 
+    it('counts only the completed items', () => { 
         let list = document(WEEKEND_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
         expect(metaData.completedCount).toBe(WEEKEND_LIST.items.filter( (item) => item.completed).length); 
     });
 
-    it.to('answers 0 and 0 for a list with no items', () => { 
+    it('answers 0 and 0 for a list with no items', () => { 
         let list = document(EMPTY_LIST); // 1.) make a list
         let metaData = toMetadata(list);  // 2.) call toMetadata
 
         expect(metaData.itemCount).toBe(EMPTY_LIST.items.length); 
     });
 
-    it.todo('works on a plain object from a lean query too', () => { 
+    it('works on a plain object from a lean query too', () => { 
         // create plain object 
         let plainList = { 
             _id: new mongoose.Types.ObjectId(), // 
